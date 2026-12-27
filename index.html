@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The universe so far</title>
+<meta name="claude:search" content="A scroll-through, interactive history of the universe in 3D, told in order from before the Big Bang to today across 17 eras. The reader can scroll, press Play or jump between eras, watch inflation, the first atoms, stars, galaxies and the Sun, and try hands-on moments such as lighting a star or removing dark energy. Also known as a Big Bang timeline.">
+<meta name="description" content="An interactive, scrollable history of the universe, from before the Big Bang to today.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="The universe so far">
+<meta property="og:description" content="An interactive history of the universe, from before the Big Bang to today.">
+<meta property="og:image" content="https://dustincballard.github.io/cosmic-timeline/social.jpg">
+<meta property="og:url" content="https://dustincballard.github.io/cosmic-timeline/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<div id="labels"></div>
+<div id="knot" aria-hidden="true"></div>
+<div id="sunMark" aria-hidden="true">The Sun</div>
+<header>
+  <a class="home" href="#start">The universe so far</a>
+  <button id="mapBtn" type="button" aria-pressed="false">Open map</button>
+</header>
+
+<main id="story">
+  <section id="start" style="--len:130">
+    <div class="text hero">
+      <h1>The universe so far</h1>
+      <p>13.8 billion years, told in order. Scroll to start before the Big Bang and move forward in time until today.</p>
+      <p class="go"><a class="btn" href="#before">Start at the beginning</a></p>
+    </div>
+  </section>
+  <section id="before" style="--len:210">
+    <div class="text">
+      <h2>Before the beginning</h2>
+      <p class="fact">Before time zero. Unknown.</p>
+      <p>No one knows if there was a “before”. Time itself may have started here, or something else may have come first. The equations we trust do not reach this far.</p>
+    </div>
+  </section>
+  <section id="singularity" style="--len:220">
+    <div class="text">
+      <h2>The singularity</h2>
+      <p class="fact">Time zero. Unknown.</p>
+      <p>Run the expansion of space backwards and everything we can see today shrinks towards a single point, where density becomes infinite. That point is called the singularity.</p>
+      <p>Many physicists read the infinity as a sign that the equations break down, not as a real object.</p>
+    </div>
+  </section>
+  <section id="planck" style="--len:190">
+    <div class="text">
+      <h2>Space without calm</h2>
+      <p class="fact">The first 10⁻⁴³ seconds. Unknown.</p>
+      <p>Gravity and quantum physics both mattered here, and no tested theory joins them. Space itself may have churned like foam.</p>
+      <p>The bright spot marks the part that became our visible universe. Space may stretch far beyond it.</p>
+      <button class="deep" type="button" data-deep="planck">Go deeper: the beginning</button>
+    </div>
+  </section>
+  <section id="inflation" style="--len:300">
+    <div class="text">
+      <h2>Inflation</h2>
+      <p class="fact">About 10⁻³⁶ to 10⁻³² seconds. Theoretical.</p>
+      <p>Space doubles in size, then doubles again, over and over, in a tiny fraction of a second.</p>
+      <p class="count"><output id="doublings">0</output><span>doublings of every distance</span></p><p>Common models need at least 70 to 90.</p>
+    </div>
+  </section>
+  <section id="ripples" style="--len:210">
+    <div class="text">
+      <h2>Ripples become seeds</h2>
+      <p>Inflation stretches tiny quantum ripples to enormous size. They leave some places slightly denser than others. Every galaxy will grow from these.</p>
+      <button class="deep" type="button" data-deep="inflation">Go deeper: inflation</button>
+    </div>
+  </section>
+  <section id="hot-big-bang" style="--len:220">
+    <div class="text">
+      <h2>The hot Big Bang</h2>
+      <p class="fact">When inflation ends. Theoretical.</p>
+      <p>The energy that drove inflation turns into a flood of particles and light. It was not an explosion into empty space. It happened everywhere at once.</p>
+      <button class="deep" type="button" data-deep="hot">Go deeper: the hot Big Bang</button>
+    </div>
+  </section>
+  <section id="mass" style="--len:220">
+    <div class="text">
+      <h2>Particles gain mass</h2>
+      <p class="fact">About 10⁻¹¹ seconds. Well tested physics.</p>
+      <p>At first, particles such as quarks and electrons have no mass, so they all race at the speed of light. Near 2 million billion kelvin the Higgs field takes hold and slows them down.</p>
+      <button class="deep" type="button" data-deep="mass">Go deeper: how particles gain mass</button>
+    </div>
+  </section>
+  <section id="protons" style="--len:240">
+    <div class="text">
+      <h2>Protons and neutrons</h2>
+      <p class="fact">About 10⁻⁵ seconds. Well tested.</p>
+      <p>Quarks have been roaming free in a dense soup. Near 2 trillion kelvin, they lock together in threes and make the first protons and neutrons.</p>
+    </div>
+  </section>
+  <section id="matter-wins" style="--len:220">
+    <div class="text">
+      <h2>Matter wins, just</h2>
+      <p class="fact">By about a thousandth of a second. Cause unknown.</p>
+      <p>Matter and antimatter (violet) destroy each other when they meet and leave only light. For roughly every billion pairs, one extra particle of matter is left over. Everything you can see is made from those leftovers.</p>
+      <button class="deep" type="button" data-deep="protons">Go deeper: the first matter</button>
+    </div>
+  </section>
+  <section id="neutrinos" style="--len:210">
+    <div class="text">
+      <h2>Neutrinos break free</h2>
+      <p class="fact">About 1 second. Well tested.</p>
+      <p>Neutrinos pass through almost anything. At about one second, space thins out enough for them to stream away untouched. Hundreds of them still fill every cubic centimetre around you.</p>
+      <button class="deep" type="button" data-deep="neutrinos">Go deeper: neutrinos</button>
+    </div>
+  </section>
+  <section id="nuclei" style="--len:240">
+    <div class="text">
+      <h2>First nuclei</h2>
+      <p class="fact">About 10 seconds to 20 minutes. Well tested.</p>
+      <p>Neutrons (grey) and protons (red) fuse. Two of each make helium, which ends up as a quarter of ordinary matter by mass. Nearly all the rest stays as hydrogen.</p>
+      <button class="deep" type="button" data-deep="nuclei">Go deeper: first nuclei</button>
+    </div>
+  </section>
+  <section id="sound" style="--len:250">
+    <div class="text">
+      <h2>Matter takes over</h2>
+      <p class="fact">About 51,000 years. Well tested.</p>
+      <p>Matter now outweighs light for the first time. Denser spots pull gas in, trapped light pushes it back out, and sound waves spread through all of space. Click or tap anywhere to start one.</p>
+      <button id="wave" class="btn" type="button">Start a sound wave</button>
+      <button class="deep" type="button" data-deep="sound">Go deeper: sound in the early universe</button>
+    </div>
+  </section>
+  <section id="first-light" style="--len:160">
+    <div class="text">
+      <h2>A glowing fog</h2>
+      <p class="fact">Before 372,000 years. Well tested.</p>
+      <p>All of space is filled with hot gas, cooling towards the colour of a lamp filament. Atoms cannot hold together yet. Light cannot go far before a loose electron knocks it off course.</p>
+    </div>
+  </section>
+  <section id="fog-clears" style="--len:190">
+    <div class="text">
+      <h2>The fog clears</h2>
+      <p class="fact">About 372,000 years. Observed.</p>
+      <p>Near 3,000 kelvin, electrons settle around nuclei and make the first lasting atoms. With few loose electrons left in the way, light travels in straight lines. Some of it has been travelling ever since.</p>
+      <button class="deep" type="button" data-deep="first-light">Go deeper: first light</button>
+    </div>
+  </section>
+  <section id="even-glow" style="--len:200">
+    <div class="text">
+      <h2>Almost perfectly even</h2>
+      <p>That light still reaches us from every direction, stretched into microwaves. At true contrast it looks blank. Raise the contrast to find differences of a few parts in 100,000.</p>
+      <div class="control">
+        <label for="contrast">Contrast</label><output id="contrastOut" for="contrast">1×, as it really is</output>
+        <input id="contrast" type="range" min="0" max="1" step="0.005" value="0">
+      </div>
+      <p>These faint patches are the seeds of every galaxy.</p>
+    </div>
+  </section>
+  <section id="dark-ages" style="--len:180">
+    <div class="text">
+      <h2>The dark ages</h2>
+      <p class="fact">From 372,000 to about 100 million years. Theoretical.</p>
+      <p>Expansion cools the glow from orange to red. By about 3 million years it has slipped into infrared, and there are no stars to replace it. To human eyes, space would be black.</p>
+    </div>
+  </section>
+  <section id="hidden-hydrogen" style="--len:200">
+    <div class="text">
+      <h2>Not empty, only unlit</h2>
+      <p>Gravity is already drawing matter into threads and knots. Move the circle to see the hydrogen as a radio telescope might, by the faint 21 cm waves it gives off or absorbs.</p>
+      <label class="check"><input id="showAll" type="checkbox"> Show hydrogen everywhere</label>
+      <button class="deep" type="button" data-deep="dark-ages">Go deeper: the dark ages</button>
+    </div>
+  </section>
+  <section id="first-stars" style="--len:180">
+    <div class="text">
+      <h2>First stars</h2>
+      <p class="fact">About 100 to 200 million years. Theoretical.</p>
+      <p>Where the gas is densest, clouds of pure hydrogen and helium collapse and ignite. The densest knots light up first.</p>
+    </div>
+  </section>
+  <section id="light-one" style="--len:200">
+    <div class="text">
+      <h2>Light one yourself</h2>
+      <p>Ultraviolet light from each star strips the electrons back off nearby hydrogen, opening a clear bubble. Select a dark knot to light it early.</p>
+      <p class="go"><button id="lightNext" class="btn" type="button">Light the next star</button> <span id="starCount" aria-live="polite"></span></p>
+    </div>
+  </section>
+  <section id="not-yet-seen" style="--len:170">
+    <div class="text">
+      <h2>Predicted, not yet confirmed</h2>
+      <p>No one has confirmed a star from this first generation. The strongest candidate so far is LAP1-B, a tiny cluster seen by the James Webb telescope as it was about 820 million years after the Big Bang.</p>
+      <button class="deep" type="button" data-deep="first-stars">Go deeper: first stars</button>
+    </div>
+  </section>
+  <section id="galaxies" style="--len:230">
+    <div class="text">
+      <h2>First galaxies</h2>
+      <p class="fact">By 280 million years. Observed.</p>
+      <p>Stars gather into small, bright, ragged galaxies. The most distant one confirmed so far, MoM-z14, shines from 280 million years after the Big Bang.</p>
+      <button class="deep" type="button" data-deep="galaxies">Go deeper: first galaxies</button>
+    </div>
+  </section>
+  <section id="reionization" style="--len:300">
+    <div class="text">
+      <h2>Space turns clear</h2>
+      <p class="fact">Complete by about 1.1 billion years. Observed.</p>
+      <p>Hydrogen (red) still fills the space between galaxies. Ultraviolet light from stars breaks its atoms apart and opens clear bubbles. They grow, meet and merge until the haze is gone.</p>
+      <p class="count"><output id="clearShare">0%</output><span>of space is clear</span></p>
+      <button class="deep" type="button" data-deep="reionization">Go deeper: how space cleared</button>
+    </div>
+  </section>
+  <section id="cosmic-web" style="--len:260">
+    <div class="text">
+      <h2>The cosmic web</h2>
+      <p class="fact">About 3.5 billion years. Observed.</p>
+      <p>Gravity has pulled matter into threads around great empty regions. Galaxies gather where the threads meet. Stars now form about nine times faster than they do today, the peak of star birth.</p>
+      <button class="deep" type="button" data-deep="web">Go deeper: the cosmic web</button>
+    </div>
+  </section>
+  <section id="acceleration" style="--len:290">
+    <div class="text">
+      <h2>Expansion speeds up</h2>
+      <p class="fact">From about 7.6 billion years. Observed.</p>
+      <p>Gravity had been slowing the expansion. Now something overcomes it, and galaxies start to move apart faster and faster. We call it dark energy, and its cause is unknown.</p>
+      <figure id="curve"><svg viewBox="0 0 420 210" preserveAspectRatio="xMinYMid" role="img" aria-labelledby="curveText"></svg><figcaption id="curveText"></figcaption></figure><label class="check"><input id="noDark" type="checkbox"> Remove dark energy</label>
+      <button class="deep" type="button" data-deep="acceleration">Go deeper: dark energy</button>
+    </div>
+  </section>
+  <section id="sun" style="--len:270">
+    <div class="text">
+      <h2>The Sun and Earth</h2>
+      <p class="fact">About 9.2 billion years. Observed.</p>
+      <p>In one ordinary galaxy, a cloud of gas collapses into a spinning disc. The Sun lights up at its centre. Dust and rock left over in the disc gather into planets.</p>
+    </div>
+  </section>
+  <section id="earth" style="--len:240">
+    <div class="text">
+      <h2>A living planet</h2>
+      <p class="fact">Life by about 10.3 billion years. Observed.</p>
+      <p>Earth cools and oceans form. Signs of life go back about 3.5 billion years. The oxygen in its water and the carbon in its cells were made inside earlier stars.</p>
+      <button class="deep" type="button" data-deep="sun">Go deeper: the Sun and Earth</button>
+    </div>
+  </section>
+  <section id="today" style="--len:240">
+    <div class="text">
+      <h2>Today</h2>
+      <p class="fact">13.8 billion years. Observed.</p>
+      <p>The Sun is one of at least 100 billion stars in the Milky Way, about halfway out from the centre. From here, people have worked out nearly all of this story from old light.</p>
+      <button class="deep" type="button" data-deep="today">Go deeper: how we know the age</button>
+    </div>
+  </section>
+  <section id="unknowns" style="--len:220">
+    <div class="text">
+      <h2>What we still don’t know</h2>
+      <ul><li><strong>What dark matter is.</strong> It outweighs ordinary matter about five to one, and no one has identified it.</li><li><strong>What dark energy is,</strong> or whether it is changing. There are hints, but no proof.</li><li><strong>How fast space expands.</strong> Two good methods give different answers.</li><li><strong>What started it all.</strong></li></ul>
+      <button class="deep" type="button" data-deep="unknowns">Go deeper: open questions</button>
+    </div>
+  </section>
+  <section id="end" style="--len:100">
+    <div class="text hero">
+      <h2>The story so far</h2>
+      <p>Each ring is all of space at one moment, so there is no centre, no edge and nothing outside. Pick any era to visit it again.</p>
+      <fieldset id="modes"><legend>Space the line below</legend>
+        <label><input type="radio" name="mode" value="scene" checked><span>By scene</span></label>
+        <label><input type="radio" name="mode" value="log"><span>By powers of ten</span></label>
+        <label><input type="radio" name="mode" value="linear"><span>By real time</span></label>
+      </fieldset>
+      <p class="go"><a class="btn" href="#start">Back to the start</a></p>
+    </div>
+  </section>
+</main>
+
+<footer id="panel">
+  <dl id="readout">
+    <div class="big"><dt>Time since the Big Bang</dt><dd id="rTime"></dd></div>
+    <div><dt>Temperature of space</dt><dd id="rTemp"></dd></div>
+    <div><dt>Distances were</dt><dd id="rScale"></dd></div>
+    <div class="mix"><dt>What space was made of, by energy</dt><dd><span id="mixBar" aria-hidden="true"><i></i><i></i><i></i></span><span id="mixText"></span></dd></div>
+  </dl>
+  <div id="player">
+    <button id="prev" type="button" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play</span></button>
+    <button id="next" type="button" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <nav id="rail" aria-label="Eras, in order"><div id="ticks"></div><div id="cursor" aria-hidden="true"></div></nav>
+  <p id="scene" aria-live="polite"></p>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"><div id="sheetBody"></div></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

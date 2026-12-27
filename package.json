@@ -1,0 +1,40 @@
+{
+  "name": "cosmic-timeline",
+  "version": "1.0.0",
+  "description": "An interactive, scrollable history of the universe, from before the Big Bang to today",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:single": "tsc && vite build --mode single"
+  },
+  "keywords": [
+    "cosmology",
+    "big-bang",
+    "threejs",
+    "animejs",
+    "webgl",
+    "education"
+  ],
+  "author": "Dustin",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/archivo": "6.0.1",
+    "animejs": "5.1.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2"
+  },
+  "type": "module",
+  "private": true,
+  "homepage": "https://dustincballard.github.io/cosmic-timeline/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dustincballard/cosmic-timeline.git"
+  }
+}
