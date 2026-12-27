@@ -58,7 +58,7 @@ export function mixAt(a: number) {
   return { radiation: r / s, matter: m / s, dark: OL / s };
 }
 
-/** Linear growth of structure, normalised to 1 today. */
+/** Linear growth of structure, normalized to 1 today. */
 function growthRaw(a: number) {
   const n = 400;
   let sum = 0;
@@ -72,7 +72,7 @@ const G1 = growthRaw(1);
 export const growthAt = (a: number) => growthRaw(a) / G1;
 
 /**
- * Colour of a black body as linear sRGB, scaled so the brightest channel is 1.
+ * Color of a black body as linear sRGB, scaled so the brightest channel is 1.
  * Planck's law through the CIE 1931 observer (Wyman et al. 2013 fits).
  */
 export function blackbody(T: number): [number, number, number] {

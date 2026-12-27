@@ -29,29 +29,28 @@
   <section id="start" style="--len:130">
     <div class="text hero">
       <h1>The universe so far</h1>
-      <p>13.8 billion years, told in order. Scroll to start before the Big Bang and move forward in time until today.</p>
-      <p class="go"><a class="btn" href="#before">Start at the beginning</a></p>
+      <p>13.8 billion years, told in order, from before the Big Bang to today.</p>
+      <p class="go"><button id="playHero" class="btn" type="button">Play the story</button> <span>or scroll</span></p>
+      <p id="tourLength"></p>
     </div>
   </section>
   <section id="before" style="--len:210">
     <div class="text">
       <h2>Before the beginning</h2>
-      <p class="fact">Before time zero. Unknown.</p>
       <p>No one knows if there was a “before”. Time itself may have started here, or something else may have come first. The equations we trust do not reach this far.</p>
     </div>
   </section>
   <section id="singularity" style="--len:220">
     <div class="text">
       <h2>The singularity</h2>
-      <p class="fact">Time zero. Unknown.</p>
-      <p>Run the expansion of space backwards and everything we can see today shrinks towards a single point, where density becomes infinite. That point is called the singularity.</p>
+      <p>Run the expansion of space backwards and everything we can see today shrinks toward a single point, where density becomes infinite. That point is called the singularity.</p>
       <p>Many physicists read the infinity as a sign that the equations break down, not as a real object.</p>
     </div>
   </section>
   <section id="planck" style="--len:190">
     <div class="text">
       <h2>Space without calm</h2>
-      <p class="fact">The first 10⁻⁴³ seconds. Unknown.</p>
+      <p class="fact">The first 10⁻⁴³ seconds</p>
       <p>Gravity and quantum physics both mattered here, and no tested theory joins them. Space itself may have churned like foam.</p>
       <p>The bright spot marks the part that became our visible universe. Space may stretch far beyond it.</p>
       <button class="deep" type="button" data-deep="planck">Go deeper: the beginning</button>
@@ -60,7 +59,7 @@
   <section id="inflation" style="--len:300">
     <div class="text">
       <h2>Inflation</h2>
-      <p class="fact">About 10⁻³⁶ to 10⁻³² seconds. Theoretical.</p>
+      <p class="fact">About 10⁻³⁶ to 10⁻³² seconds</p>
       <p>Space doubles in size, then doubles again, over and over, in a tiny fraction of a second.</p>
       <p class="count"><output id="doublings">0</output><span>doublings of every distance</span></p><p>Common models need at least 70 to 90.</p>
     </div>
@@ -75,7 +74,7 @@
   <section id="hot-big-bang" style="--len:220">
     <div class="text">
       <h2>The hot Big Bang</h2>
-      <p class="fact">When inflation ends. Theoretical.</p>
+      <p class="fact">When inflation ends</p>
       <p>The energy that drove inflation turns into a flood of particles and light. It was not an explosion into empty space. It happened everywhere at once.</p>
       <button class="deep" type="button" data-deep="hot">Go deeper: the hot Big Bang</button>
     </div>
@@ -83,7 +82,7 @@
   <section id="mass" style="--len:220">
     <div class="text">
       <h2>Particles gain mass</h2>
-      <p class="fact">About 10⁻¹¹ seconds. Well tested physics.</p>
+      <p class="fact">About 10⁻¹¹ seconds</p>
       <p>At first, particles such as quarks and electrons have no mass, so they all race at the speed of light. Near 2 million billion kelvin the Higgs field takes hold and slows them down.</p>
       <button class="deep" type="button" data-deep="mass">Go deeper: how particles gain mass</button>
     </div>
@@ -91,14 +90,14 @@
   <section id="protons" style="--len:240">
     <div class="text">
       <h2>Protons and neutrons</h2>
-      <p class="fact">About 10⁻⁵ seconds. Well tested.</p>
+      <p class="fact">About 10⁻⁵ seconds</p>
       <p>Quarks have been roaming free in a dense soup. Near 2 trillion kelvin, they lock together in threes and make the first protons and neutrons.</p>
     </div>
   </section>
   <section id="matter-wins" style="--len:220">
     <div class="text">
       <h2>Matter wins, just</h2>
-      <p class="fact">By about a thousandth of a second. Cause unknown.</p>
+      <p class="fact">By about a thousandth of a second</p>
       <p>Matter and antimatter (violet) destroy each other when they meet and leave only light. For roughly every billion pairs, one extra particle of matter is left over. Everything you can see is made from those leftovers.</p>
       <button class="deep" type="button" data-deep="protons">Go deeper: the first matter</button>
     </div>
@@ -106,23 +105,23 @@
   <section id="neutrinos" style="--len:210">
     <div class="text">
       <h2>Neutrinos break free</h2>
-      <p class="fact">About 1 second. Well tested.</p>
-      <p>Neutrinos pass through almost anything. At about one second, space thins out enough for them to stream away untouched. Hundreds of them still fill every cubic centimetre around you.</p>
+      <p class="fact">About 1 second</p>
+      <p>Neutrinos pass through almost anything. At about one second, space thins out enough for them to stream away untouched. Hundreds of them still fill every cubic centimeter around you.</p>
       <button class="deep" type="button" data-deep="neutrinos">Go deeper: neutrinos</button>
     </div>
   </section>
   <section id="nuclei" style="--len:240">
     <div class="text">
       <h2>First nuclei</h2>
-      <p class="fact">About 10 seconds to 20 minutes. Well tested.</p>
-      <p>Neutrons (grey) and protons (red) fuse. Two of each make helium, which ends up as a quarter of ordinary matter by mass. Nearly all the rest stays as hydrogen.</p>
+      <p class="fact">About 10 seconds to 20 minutes</p>
+      <p>Neutrons (gray) and protons (red) fuse. Two of each make helium, which ends up as a quarter of ordinary matter by mass. Nearly all the rest stays as hydrogen.</p>
       <button class="deep" type="button" data-deep="nuclei">Go deeper: first nuclei</button>
     </div>
   </section>
   <section id="sound" style="--len:250">
     <div class="text">
       <h2>Matter takes over</h2>
-      <p class="fact">About 51,000 years. Well tested.</p>
+      <p class="fact">About 51,000 years</p>
       <p>Matter now outweighs light for the first time. Denser spots pull gas in, trapped light pushes it back out, and sound waves spread through all of space. Click or tap anywhere to start one.</p>
       <button id="wave" class="btn" type="button">Start a sound wave</button>
       <button class="deep" type="button" data-deep="sound">Go deeper: sound in the early universe</button>
@@ -131,15 +130,15 @@
   <section id="first-light" style="--len:160">
     <div class="text">
       <h2>A glowing fog</h2>
-      <p class="fact">Before 372,000 years. Well tested.</p>
-      <p>All of space is filled with hot gas, cooling towards the colour of a lamp filament. Atoms cannot hold together yet. Light cannot go far before a loose electron knocks it off course.</p>
+      <p class="fact">Before 372,000 years</p>
+      <p>All of space is filled with hot gas, cooling toward the color of a lamp filament. Atoms cannot hold together yet. Light cannot go far before a loose electron knocks it off course.</p>
     </div>
   </section>
   <section id="fog-clears" style="--len:190">
     <div class="text">
       <h2>The fog clears</h2>
-      <p class="fact">About 372,000 years. Observed.</p>
-      <p>Near 3,000 kelvin, electrons settle around nuclei and make the first lasting atoms. With few loose electrons left in the way, light travels in straight lines. Some of it has been travelling ever since.</p>
+      <p class="fact">About 372,000 years</p>
+      <p>Near 3,000 kelvin, electrons settle around nuclei and make the first lasting atoms. With few loose electrons left in the way, light travels in straight lines. Some of it has been traveling ever since.</p>
       <button class="deep" type="button" data-deep="first-light">Go deeper: first light</button>
     </div>
   </section>
@@ -157,7 +156,7 @@
   <section id="dark-ages" style="--len:180">
     <div class="text">
       <h2>The dark ages</h2>
-      <p class="fact">From 372,000 to about 100 million years. Theoretical.</p>
+      <p class="fact">From 372,000 to about 100 million years</p>
       <p>Expansion cools the glow from orange to red. By about 3 million years it has slipped into infrared, and there are no stars to replace it. To human eyes, space would be black.</p>
     </div>
   </section>
@@ -172,7 +171,7 @@
   <section id="first-stars" style="--len:180">
     <div class="text">
       <h2>First stars</h2>
-      <p class="fact">About 100 to 200 million years. Theoretical.</p>
+      <p class="fact">About 100 to 200 million years</p>
       <p>Where the gas is densest, clouds of pure hydrogen and helium collapse and ignite. The densest knots light up first.</p>
     </div>
   </section>
@@ -185,7 +184,7 @@
   </section>
   <section id="not-yet-seen" style="--len:170">
     <div class="text">
-      <h2>Predicted, not yet confirmed</h2>
+      <h2>Searching for the first stars</h2>
       <p>No one has confirmed a star from this first generation. The strongest candidate so far is LAP1-B, a tiny cluster seen by the James Webb telescope as it was about 820 million years after the Big Bang.</p>
       <button class="deep" type="button" data-deep="first-stars">Go deeper: first stars</button>
     </div>
@@ -193,7 +192,7 @@
   <section id="galaxies" style="--len:230">
     <div class="text">
       <h2>First galaxies</h2>
-      <p class="fact">By 280 million years. Observed.</p>
+      <p class="fact">By 280 million years</p>
       <p>Stars gather into small, bright, ragged galaxies. The most distant one confirmed so far, MoM-z14, shines from 280 million years after the Big Bang.</p>
       <button class="deep" type="button" data-deep="galaxies">Go deeper: first galaxies</button>
     </div>
@@ -201,7 +200,7 @@
   <section id="reionization" style="--len:300">
     <div class="text">
       <h2>Space turns clear</h2>
-      <p class="fact">Complete by about 1.1 billion years. Observed.</p>
+      <p class="fact">Complete by about 1.1 billion years</p>
       <p>Hydrogen (red) still fills the space between galaxies. Ultraviolet light from stars breaks its atoms apart and opens clear bubbles. They grow, meet and merge until the haze is gone.</p>
       <p class="count"><output id="clearShare">0%</output><span>of space is clear</span></p>
       <button class="deep" type="button" data-deep="reionization">Go deeper: how space cleared</button>
@@ -210,7 +209,7 @@
   <section id="cosmic-web" style="--len:260">
     <div class="text">
       <h2>The cosmic web</h2>
-      <p class="fact">About 3.5 billion years. Observed.</p>
+      <p class="fact">About 3.5 billion years</p>
       <p>Gravity has pulled matter into threads around great empty regions. Galaxies gather where the threads meet. Stars now form about nine times faster than they do today, the peak of star birth.</p>
       <button class="deep" type="button" data-deep="web">Go deeper: the cosmic web</button>
     </div>
@@ -218,23 +217,23 @@
   <section id="acceleration" style="--len:290">
     <div class="text">
       <h2>Expansion speeds up</h2>
-      <p class="fact">From about 7.6 billion years. Observed.</p>
+      <p class="fact">From about 7.6 billion years</p>
       <p>Gravity had been slowing the expansion. Now something overcomes it, and galaxies start to move apart faster and faster. We call it dark energy, and its cause is unknown.</p>
-      <figure id="curve"><svg viewBox="0 0 420 210" preserveAspectRatio="xMinYMid" role="img" aria-labelledby="curveText"></svg><figcaption id="curveText"></figcaption></figure><label class="check"><input id="noDark" type="checkbox"> Remove dark energy</label>
+      <figure id="curve"><svg viewBox="0 0 420 210" preserveAspectRatio="xMinYMid" role="img" aria-labeledby="curveText"></svg><figcaption id="curveText"></figcaption></figure><label class="check"><input id="noDark" type="checkbox"> Remove dark energy</label>
       <button class="deep" type="button" data-deep="acceleration">Go deeper: dark energy</button>
     </div>
   </section>
   <section id="sun" style="--len:270">
     <div class="text">
       <h2>The Sun and Earth</h2>
-      <p class="fact">About 9.2 billion years. Observed.</p>
-      <p>In one ordinary galaxy, a cloud of gas collapses into a spinning disc. The Sun lights up at its centre. Dust and rock left over in the disc gather into planets.</p>
+      <p class="fact">About 9.2 billion years</p>
+      <p>In one ordinary galaxy, a cloud of gas collapses into a spinning disc. The Sun lights up at its center. Dust and rock left over in the disc gather into planets.</p>
     </div>
   </section>
   <section id="earth" style="--len:240">
     <div class="text">
       <h2>A living planet</h2>
-      <p class="fact">Life by about 10.3 billion years. Observed.</p>
+      <p class="fact">Life by about 10.3 billion years</p>
       <p>Earth cools and oceans form. Signs of life go back about 3.5 billion years. The oxygen in its water and the carbon in its cells were made inside earlier stars.</p>
       <button class="deep" type="button" data-deep="sun">Go deeper: the Sun and Earth</button>
     </div>
@@ -242,8 +241,8 @@
   <section id="today" style="--len:240">
     <div class="text">
       <h2>Today</h2>
-      <p class="fact">13.8 billion years. Observed.</p>
-      <p>The Sun is one of at least 100 billion stars in the Milky Way, about halfway out from the centre. From here, people have worked out nearly all of this story from old light.</p>
+      <p class="fact">13.8 billion years</p>
+      <p>The Sun is one of at least 100 billion stars in the Milky Way, about halfway out from the center. From here, people have worked out nearly all of this story from old light.</p>
       <button class="deep" type="button" data-deep="today">Go deeper: how we know the age</button>
     </div>
   </section>
@@ -257,8 +256,8 @@
   <section id="end" style="--len:100">
     <div class="text hero">
       <h2>The story so far</h2>
-      <p>Each ring is all of space at one moment, so there is no centre, no edge and nothing outside. Pick any era to visit it again.</p>
-      <fieldset id="modes"><legend>Space the line below</legend>
+      <p>Each ring is all of space at one moment, so there is no center, no edge and nothing outside. Pick any era to visit it again.</p>
+      <fieldset id="modes"><legend>Show the timeline</legend>
         <label><input type="radio" name="mode" value="scene" checked><span>By scene</span></label>
         <label><input type="radio" name="mode" value="log"><span>By powers of ten</span></label>
         <label><input type="radio" name="mode" value="linear"><span>By real time</span></label>
@@ -279,12 +278,13 @@
     <button id="prev" type="button" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play</span></button>
     <button id="next" type="button" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="music" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="off" d="M4 3l17 18"/></svg><span>Music off</span></button>
   </div>
   <nav id="rail" aria-label="Eras, in order"><div id="ticks"></div><div id="cursor" aria-hidden="true"></div></nav>
   <p id="scene" aria-live="polite"></p>
 </footer>
 
-<dialog id="sheet" aria-labelledby="sheetTitle"><div id="sheetBody"></div></dialog>
+<dialog id="sheet" aria-labeledby="sheetTitle"><div id="sheetBody"></div></dialog>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

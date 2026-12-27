@@ -32,6 +32,7 @@ export const initial = {
   sound: 0,
   soundR: 0,      // radius reached by the sound waves
   matter: 0,      // quarks, protons, nuclei, atoms
+  dolly: 0,       // camera moves in among the particles
   scale: 1,       // size at which particles are drawn
   race: 0,        // massless streaks
   higgs: 0,
@@ -416,7 +417,7 @@ export class Stage {
     const r = bellR(uPos), v = V(bellX(uPos), top ? r : -r, 0).project(this.bellCam);
     return [v.x / 2 + 0.5, 0.5 - v.y / 2];
   }
-  /** Screen position of the Sun in the Milky Way: 8.2 of about 13.4 kiloparsecs from the centre. */
+  /** Screen position of the Sun in the Milky Way: 8.2 of about 13.4 kiloparsecs from the center. */
   sunPlace(): [number, number] {
     const v = V(0.61 * Math.cos(1.3), 0, 0.61 * Math.sin(1.3)).applyMatrix4(this.milky.matrixWorld).project(this.galCam);
     return [v.x / 2 + 0.5, 0.5 - v.y / 2];
@@ -443,7 +444,7 @@ export class Stage {
   }
   private knot: THREE.Vector3[] = [];
 
-  /** Nearest dark knot to a point in normalised device coordinates. */
+  /** Nearest dark knot to a point in normalized device coordinates. */
   nearestKnot(x: number, y: number, max = 0.4): { i: number; x: number; y: number } | null {
     let best: { i: number; x: number; y: number } | null = null, d0 = max;
     const st = this.u.uStars.value as THREE.Vector4[], v = V(0, 0, 0);
@@ -482,7 +483,7 @@ export class Stage {
     this.draw('copy', this.flat);
   }
 
-  /** Backdrop colour for the panel while the scene is bright. */
+  /** Backdrop color for the panel while the scene is bright. */
   ground() {
     const t = this.u.uTint.value as THREE.Vector3, e = (v: number) => Math.round(255 * Math.min(1, v * 0.92) ** (1 / 2.2));
     return `${e(t.x)} ${e(t.y)} ${e(t.z)}`;
@@ -531,7 +532,7 @@ export class Stage {
       if (vis('Sky') && bright > 0.002) this.draw('sky', this.flat);
       if (vis('Plasma')) this.drawVolume('plasma', false);
       if (['Matter', 'Anti', 'Rays', 'Race', 'Ghost', 'Elec'].some(vis)) {
-        this.bitCam.position.set(this.sway.x * 0.35, this.sway.y * 0.25, 6);
+        this.bitCam.position.set(this.sway.x * 0.35, this.sway.y * 0.25, 6 - s.dolly * 1.5);
         this.bitCam.lookAt(0, 0, 0);
         this.draw('bits', this.bitCam);
       }

@@ -19,7 +19,7 @@ vec4 nd(vec3 x){vec3 i=floor(x),w=fract(x),u=w*w*w*(w*(w*6.-15.)+10.),du=30.*w*w
  ga+u.x*(gb-ga)+u.y*(gc-ga)+u.z*(ge-ga)+u.x*u.y*(ga-gb-gc+gd)+u.y*u.z*(ga-gc-ge+gg)+u.z*u.x*(ga-gb-ge+gf)+(-ga+gb+gc-gd+ge-gf-gg+gh)*u.x*u.y*u.z
  +du*(vec3(vb,vc,ve)-va+u.yzx*vec3(va-vb-vc+vd,va-vc-ve+vg,va-vb-ve+vf)+u.zxy*vec3(va-vb-ve+vf,va-vb-vc+vd,va-vc-ve+vg)+u.yzx*u.zxy*(-va+vb+vc-vd+ve-vf-vg+vh)));}
 `;
-/** Shared colour ramp for the CMB: cooler is deep red, hotter is white. */
+/** Shared color ramp for the CMB: cooler is deep red, hotter is white. */
 const RAMP = /* glsl */ `
 vec3 cmbRamp(float v){
  vec3 a=vec3(.022,.001,.002),b=vec3(.34,.009,.002),c=vec3(1.,.11,.009),d=vec3(1.,.51,.15),e=vec3(.95,1.05,1.2);
@@ -57,7 +57,7 @@ void main(){
  float df=max(dot(n,L),0.),fr=1.-n.z;
  vec3 R=reflect(vec3(0.,0.,-1.),n);
  float sp=pow(max(dot(R,L),0.),22.),sp2=pow(max(dot(R,normalize(vec3(.8,-.3,.45))),0.),9.);
- // Thin-film colour marks slope only. There was no light like this.
+ // Thin-film color marks slope only. There was no light like this.
  vec3 film=.5+.5*cos(6.2832*(vec3(.02,.30,.55)+h*.55+fr*1.5));
  vec3 c=vec3(.006,.011,.024)*(.4+df*3.)+film*vec3(.16,.32,.66)*smoothstep(.02,.65,fr)*.42+(vec3(.70,.86,1.)*sp*1.1+vec3(.95,.45,.22)*sp2*.16)*mix(.10,1.,uFoam);
  // Once calm: denser places warm, thinner places cool.
@@ -205,10 +205,10 @@ void main(){
  if(uKind<.5){ // quarks
   float n=floor(id/3.),j=id-n*3.,s=h3(n+31.).x,b=smoothstep(s*.65,s*.65+.35,uHad);
   float w=uTime*(2.3+s)+j*2.0944;
-  vec3 bound=nucleon(n)+rot(n,uTime*.6+n)*vec3(cos(w),sin(w),0.)*.085*uScale;
+  vec3 bound=nucleon(n)+rot(n,uTime*.6+n)*vec3(cos(w),sin(w),0.)*.080*uScale;
   // Without mass they race; the Higgs field slows them.
   vec3 fr=home(id+900.)+roam(id+900.,mix(1.5,.42,uHiggs))*mix(3.4,2.,uHiggs);
-  p=mix(fr,bound,b);sz=mix(.062,.05*uScale,b);
+  p=mix(fr,bound,b);sz=mix(.088,.056*uScale,b);
   vCol=j<.5?vec3(1.,.16,.10):j<1.5?vec3(.16,.85,.30):vec3(.14,.34,1.);
   vA*=1.-uSolid;
  }else if(uKind<1.5){ // protons and neutrons
@@ -235,7 +235,7 @@ void main(){
  float z=-v.z,blur=clamp(abs(z-5.6)/5.6-.18,0.,1.)*.05+smoothstep(2.6,.9,z)*.22;
  float grow=1.+blur/max(sz,.01);
  vSoft=clamp(blur/max(sz,.01),0.,3.);
- vA*=smoothstep(.35,1.1,z)/(1.+vSoft*vSoft*.8)*exp(-max(z-6.,0.)*.17);
+ vA*=(uKind<.5?smoothstep(1.7,2.8,z):smoothstep(.35,1.1,z))/(1.+vSoft*vSoft*.8)*exp(-max(z-6.,0.)*.17);
  gl_Position=projectionMatrix*v;
  gl_PointSize=sz<=0.?0.:max(1.6,sz*grow*uPx/z);
  if(vA<.003)gl_Position=vec4(2.,2.,2.,1.);
@@ -357,7 +357,7 @@ void main(){float r=length(vP);if(r>1.)discard;
  vec2 b=mat2(cos(.55),-sin(.55),sin(.55),cos(.55))*vP;float bar=exp(-(b.x*b.x*22.+b.y*b.y*190.)),bulge=exp(-r*r*95.);
  float lane=pow(.5+.5*cos(a*2.+.95),7.)*smoothstep(.07,.2,r)*smoothstep(.85,.4,r)*smoothstep(.25,.75,m.g*.7+k.g*.4);
  vec3 blue=vec3(.34,.50,1.),gold=vec3(1.,.66,.34);
- vec3 c=mix(gold,blue,smoothstep(.10,.42,r))*disc*(.16+1.7*s*(.35+1.2*m.r*k.g))+gold*(bar*.42+bulge*1.5);
+ vec3 c=mix(gold,blue,smoothstep(.10,.42,r))*disc*(.16+1.7*s*(.35+1.2*m.r*k.g))+gold*(bar*.32+bulge*1.1);
  float clump=smoothstep(.62,.9,m.g)*s*disc;c+=vec3(1.4,.35,.55)*clump*1.1;
  c*=1.-.82*lane;
  // Young galaxies: small, clumpy, blue, with no settled shape.
@@ -381,7 +381,7 @@ void main(){
  col=mix(col,vec3(1.8,.4,.7),step(.985,h)*smoothstep(.12,.25,r));
  col=mix(col,mix(vec3(.5,.68,1.),vec3(1.),h),uIrr);
  float px=(.0022+.0035*min(b,3.))*uPx/-m.z;gl_PointSize=clamp(px,1.,12.);
- vC=col*b*min(1.,px*px)*uAlpha*aG.w;}`;
+ vC=col*b*min(1.,px*px)*uAlpha*aG.w*mix(1.,mix(.30,1.,smoothstep(.06,.24,r)),1.-uIrr);}`;
 
 /** One young galaxy up close: lumps of new stars in torn gas. Lumps match the star points. */
 export const youngFrag = /* glsl */ `

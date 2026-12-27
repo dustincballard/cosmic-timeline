@@ -19,7 +19,7 @@ test('growth is 1 today and follows a / 0.78 early on', () => {
   expect(growthAt(1)).toBeCloseTo(1, 6);
   expect(growthAt(0.02) / 0.02).toBeGreaterThan(1.2); expect(growthAt(0.02) / 0.02).toBeLessThan(1.35);
 });
-test('black body colours run from red to blue', () => {
+test('black body colors run from red to blue', () => {
   const [r1, , b1] = blackbody(2973), [r2, , b2] = blackbody(1e5);
   expect(r1).toBe(1); expect(b1).toBeLessThan(0.3); expect(b2).toBe(1); expect(r2).toBeLessThan(0.5);
 });

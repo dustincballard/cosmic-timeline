@@ -1,6 +1,7 @@
 import { animate, createTimeline, engine, onScroll, type Timeline } from 'animejs';
 import { AGE, expansionCurve, KNOWN_FROM, mixAt, thermalAt, YEAR } from './cosmology';
 import { DEEP } from './deep';
+import { Music } from './music';
 import { along, ERAS } from './eras';
 import { initial, Stage, type State } from './stage';
 
@@ -49,12 +50,13 @@ const TRACKS: Partial<Record<keyof State, Key[]>> = {
   flash: [['ripples', 0.86, 0], ['hot-big-bang', 0.07, 1.25], ['hot-big-bang', 0.3, 0]],
   // Hot gas
   plasma: [['hot-big-bang', 0, 0], ['hot-big-bang', 0.07, 1], ['fog-clears', 0.12, 1], ['fog-clears', 0.68, 0]],
-  expo: [['hot-big-bang', 0.1, 0.85], ['hot-big-bang', 0.6, 0.42], ['mass', 0.1, 0.17], ['nuclei', 0.6, 0.11], ['sound', 0.12, 0.2], ['sound', 0.9, 0.24], ['first-light', 0.2, 0.95]],
+  expo: [['hot-big-bang', 0.1, 0.85], ['hot-big-bang', 0.6, 0.42], ['mass', 0.1, 0.17], ['protons', 0.1, 0.26], ['protons', 0.8, 0.2], ['matter-wins', 0.2, 0.1], ['neutrinos', 0.3, 0.06], ['nuclei', 0.6, 0.11], ['sound', 0.12, 0.2], ['sound', 0.9, 0.24], ['first-light', 0.2, 0.95]],
   sound: show(['nuclei', 0.92], ['sound', 0.12], ['sound', 0.88], ['first-light', 0.12]),
   soundR: [['sound', 0, 0.1], ['sound', 0.95, 2.1]],
   // Particles
   race: show(['hot-big-bang', 0.14], ['hot-big-bang', 0.4], ['mass', 0.35], ['mass', 0.75]),
   higgs: [['mass', 0.3, 0], ['mass', 0.75, 1]],
+  dolly: [['mass', 0.6, 0], ['protons', 0.2, 1], ['protons', 0.95, 1], ['matter-wins', 0.5, 0]],
   matter: [['mass', 0.3, 0], ['mass', 0.6, 1], ['nuclei', 0.88, 1], ['sound', 0.08, 0], ['first-light', 0.05, 0], ['first-light', 0.35, 1], ['fog-clears', 0.85, 1], ['even-glow', 0.05, 0]],
   scale: [['nuclei', 0.9, 1], ['sound', 0.5, 0.5]],
   had: [['protons', 0.22, 0], ['protons', 0.72, 1]],
@@ -118,6 +120,7 @@ function buildStory() {
     tl.add(state, { [k]: frames }, 0);
   }
   tl.init?.();
+  planTour();
 }
 
 /* ---------- Stage ---------- */
@@ -163,18 +166,18 @@ document.addEventListener('click', (e) => {
   if (a) { e.preventDefault(); goTo(a.hash.slice(1)); }
 });
 
-const labelled: Record<string, 'up' | 'down'> = {
+const labeled: Record<string, 'up' | 'down'> = {
   planck: 'down', 'first-light': 'up', 'dark-ages': 'down', 'first-stars': 'up', galaxies: 'down', reionization: 'up',
   'cosmic-web': 'down', acceleration: 'down', sun: 'up', today: 'up',
 };
 const onPhone = new Set(['planck', 'first-light', 'first-stars', 'galaxies', 'acceleration', 'today']);
-const labels = ERAS.filter((e) => labelled[e.id]).map((era) => {
+const labels = ERAS.filter((e) => labeled[e.id]).map((era) => {
   const el = document.createElement(era.section ? 'button' : 'span');
   el.textContent = era.name;
-  el.className = labelled[era.id];
+  el.className = labeled[era.id];
   if (era.section) (el as HTMLButtonElement).onclick = () => goTo(era.section!, true);
   $('labels').append(el);
-  return { era, el, up: labelled[era.id] === 'up' };
+  return { era, el, up: labeled[era.id] === 'up' };
 });
 function drawLabels(on: number) {
   const box = $('labels');
@@ -215,18 +218,71 @@ $('modes').addEventListener('change', (e) => {
 });
 
 /* ---------- Player ---------- */
-let playing = false, playY = 0, sceneNow = -1;
+let playing = false, playY = 0, playV = 0, sceneNow = -1, section = 'start';
 /** Index of the era being shown, or -1 on the opening map. */
 const sceneAt = (y: number) => { let n = -1; ERAS.forEach((e, i) => { if (y + innerHeight * 0.45 >= $(e.section!).offsetTop) n = i; }); return n; };
 function setPlaying(on: boolean) {
-  playing = on; playY = scrollY;
+  playing = on; playY = scrollY; playV = 0; tourAt = scrollY;
+  if (on) void navigator.wakeLock?.request('screen').then((l) => { lock = l; }, () => {}); else { void lock?.release(); lock = null; }
   $('play').querySelector('span')!.textContent = on ? 'Pause' : 'Play';
   $('play').querySelector('path')!.setAttribute('d', on ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z');
 }
 $('play').onclick = () => {
   if (!playing && scrollY >= story.offsetHeight - innerHeight - 4) scrollTo({ top: 0, behavior: 'instant' });
-  setMap(false); setPlaying(!playing);
+  setMap(false);
+  if (playing) music.stop(); else if (wantsMusic()) void music.start();
+  setPlaying(!playing);
 };
+$('playHero').onclick = () => $('play').click();
+let lock: WakeLockSentinel | null = null;
+
+/* Music starts with Play. Pause stops it. The button turns it on or off at any time and is remembered. */
+const music = new Music((s) => {
+  const b = $('music');
+  b.setAttribute('aria-pressed', String(s === 'on' || s === 'loading'));
+  b.querySelector('span')!.textContent = { on: 'Music on', off: 'Music off', loading: 'Loading music', failed: 'Music unavailable' }[s];
+});
+const wantsMusic = () => { try { return localStorage.getItem('music') !== 'off'; } catch { return true; } };
+$('music').onclick = () => {
+  const on = !music.on;
+  if (on) void music.start(); else music.stop();
+  try { localStorage.setItem('music', on ? 'on' : 'off'); } catch { /* private browsing */ }
+};
+
+/** Play moves quickly between passages and lingers on each one long enough to read it. */
+interface Stop { from: number; to: number; seconds: number; id: string }
+let stops: Stop[] = [], tourAt = 0;
+const LINGER: Record<string, number> = { start: 0, inflation: 15, 'even-glow': 17, 'hidden-hydrogen': 16, 'light-one': 14, sound: 15, reionization: 17, acceleration: 19, end: 0 };
+function planTour() {
+  const end = story.offsetHeight - innerHeight;
+  stops = [...story.querySelectorAll<HTMLElement>('section')].map((s, i) => {
+    const t = s.firstElementChild as HTMLElement, words = t.textContent!.trim().split(/\s+/).length;
+    const from = Math.max(0, s.offsetTop - rest[i]), to = Math.min(end, s.offsetTop + s.offsetHeight - parseFloat(getComputedStyle(s).paddingBottom) - t.offsetHeight - rest[i]);
+    return { id: s.id, from, to: Math.max(from + 1, to), seconds: Math.max(LINGER[s.id] ?? 7, LINGER[s.id] === 0 ? 1.5 : words / 3.5 + 1.5) };
+  });
+  const total = stops.reduce((n, s, i) => n + s.seconds + (i ? 2.4 : 0), 0);
+  $('tourLength').textContent = `About ${Math.round(total / 60)} minutes, with music.`;
+}
+function tourSpeed(y: number) {
+  const i = stops.findIndex((s) => y < s.to);
+  if (i < 0) return innerHeight * 0.3;
+  const s = stops[i];
+  return y >= s.from ? (s.to - s.from) / s.seconds : (s.from - (stops[i - 1]?.to ?? 0)) / 2.4;
+}
+/** Hands-on moments that Play demonstrates by itself: [section, how far through it, what to do]. */
+const DEMOS: [string, number, () => void][] = [
+  ['sound', 0.2, () => wave(0.35, 0.15)], ['sound', 0.5, () => wave(0.62, -0.25)], ['sound', 0.78, () => wave(0.15, 0.3)],
+  ['even-glow', 0.22, () => sweepContrast(1, 6500)], ['dark-ages', 0.4, () => sweepContrast(0, 1)],
+  ['hidden-hydrogen', 0.55, () => setAll(true)], ['first-stars', 0.5, () => setAll(false)],
+  ['light-one', 0.25, () => $('lightNext').click()], ['light-one', 0.5, () => $('lightNext').click()], ['light-one', 0.75, () => $('lightNext').click()],
+  ['acceleration', 0.45, () => setDark(true)], ['acceleration', 0.85, () => setDark(false)],
+];
+function runDemos(y0: number, y1: number) {
+  for (const [id, f, act] of DEMOS) {
+    const s = stops.find((x) => x.id === id)!, y = s.from + f * (s.to - s.from);
+    if (y0 < y && y1 >= y) act();
+  }
+}
 for (const ev of ['wheel', 'touchstart']) addEventListener(ev, () => { if (playing) setPlaying(false); }, { passive: true });
 addEventListener('keydown', (e) => { if (playing && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) setPlaying(false); });
 const step = (d: number) => {
@@ -266,20 +322,22 @@ const bars = [...$('mixBar').children] as HTMLElement[];
 function drawReadout() {
   const n = sceneAt(scrollY), hero = n < 0, years = Math.min(AGE, 10 ** state.logt), secs = years * YEAR, known = !hero && secs >= KNOWN_FROM;
   const { T, a } = thermalAt(Math.max(KNOWN_FROM, secs)), m = mixAt(a);
-  put('rTime', hero ? 'Not started' : state.logt < -50.7 ? 'Unknown' : age(years));
-  put('rTemp', known ? `${T < 10 ? T.toFixed(1) : big(T)} kelvin` : hero ? 'Not started' : 'Unknown');
-  put('rScale', !known ? (hero ? 'Not started' : 'Unknown') : a > 0.995 ? 'the same as today' : `${1 / a < 10 ? (1 / a).toFixed(1) : 1 / a < 1e6 ? num(1 / a) : 1 / a < 1e15 ? big(1 / a) : ten(1 / a)} times smaller`);
+  $('readout').classList.toggle('hero', hero);
+  $('readout').classList.toggle('early', !known);
+  put('rTime', hero ? '\u00a0' : section === 'before' ? 'Before time zero' : state.logt < -50.7 ? 'Time zero' : age(years));
+  put('rTemp', known ? `${T < 10 ? T.toFixed(1) : big(T)} kelvin` : '');
+  put('rScale', !known ? '' : a > 0.995 ? 'the same as today' : `${1 / a < 10 ? (1 / a).toFixed(1) : 1 / a < 1e6 ? num(1 / a) : 1 / a < 1e15 ? big(1 / a) : ten(1 / a)} times smaller`);
   const p = known ? [m.radiation, m.matter, m.dark] : [0, 0, 0];
   $('mixBar').style.visibility = known ? '' : 'hidden';
   bars.forEach((b, i) => { b.style.flexBasis = p[i] * 100 + '%'; });
   const pc = (v: number) => (v > 0.995 ? 'over 99%' : Math.round(v * 100) + '%');
-  put('mixText', known ? p.map((v, i) => [v, ['light and fast particles', 'matter', 'dark energy'][i]] as const).filter(([v]) => v >= 0.005).map(([v, w]) => `${pc(v)} ${w}`).join(', ') : 'Unknown');
+  put('mixText', known ? p.map((v, i) => [v, ['light and fast particles', 'matter', 'dark energy'][i]] as const).filter(([v]) => v >= 0.005).map(([v, w]) => `${pc(v)} ${w}`).join(', ') : '');
   const pos = hero ? 0 : state.logt < L0 ? 0 : railPos(years);
   $('cursor').style.left = pos + '%';
   $('rail').style.setProperty('--at', pos + '%');
   if (n !== sceneNow) {
     sceneNow = n;
-    put('scene', hero ? '17 scenes' : `Scene ${n + 1} of ${ERAS.length}: ${ERAS[n].name}`);
+    put('scene', hero ? '17 scenes' : `${narrow ? '' : 'Scene '}${n + 1} of ${ERAS.length}: ${ERAS[n].name}`);
     ($('prev') as HTMLButtonElement).disabled = hero;
   }
   put('doublings', String(Math.round(state.zoom)));
@@ -290,12 +348,18 @@ function drawReadout() {
 
 /* ---------- Hands-on moments ---------- */
 const contrast = $<HTMLInputElement>('contrast');
+function sweepContrast(to: number, ms: number) {
+  const v = { x: +contrast.value };
+  animate(v, { x: to, duration: calm ? 1 : ms, ease: 'inOutSine', onUpdate: () => { contrast.value = String(v.x); contrast.oninput!(new Event('input') as InputEvent); } });
+}
 contrast.oninput = () => {
   const x = 10 ** (5 * +contrast.value);
   if (stage) stage.contrast = x / 1e5;
   $('contrastOut').textContent = x < 1.5 ? '1×, as it really is' : `${num(x, 2)}×`;
 };
 const all = $<HTMLInputElement>('showAll');
+const setAll = (v: boolean) => { if (all.checked !== v) { all.checked = v; all.onchange!(new Event('change')); } };
+const setDark = (v: boolean) => { if (noDark.checked !== v) { noDark.checked = v; noDark.onchange!(new Event('change')); } };
 all.onchange = () => { if (stage) animate(stage, { showAll: +all.checked, duration: calm ? 1 : 700, ease: 'outQuad' }); };
 
 /* The expansion chart: size of the universe with and without dark energy. */
@@ -351,6 +415,7 @@ function openDeep(id: string) {
     if (b.p) add('p', b.p);
     if (b.list) { const ul = add('ul'); b.list.forEach((t) => add('li', t, ul)); }
   }
+  if (d.sure) { add('h3', 'How sure are we?'); add('p', d.sure); }
   add('h3', 'What is illustrative here'); add('p', d.artistic);
   add('h3', 'Sources');
   const ul = add('ul');
@@ -378,6 +443,7 @@ function drawTexts() {
     t.style.visibility = o ? '' : 'hidden';
   });
 }
+let lastFlash = 0, boomY = 0;
 let last = performance.now(), slow = 0, frames = 0, current = '', litInk = false;
 function frame(now: number, dt: number) {
   drawReadout();
@@ -392,11 +458,14 @@ function frame(now: number, dt: number) {
     const f = calm ? 1 : 1 - Math.exp(-dt / 110);
     stage.lens.x += (tx - stage.lens.x) * f; stage.lens.y += (ty - stage.lens.y) * f;
     stage.sway.x += ((idle || touch || calm ? 0 : px) - stage.sway.x) * (1 - Math.exp(-dt / 400)); stage.sway.y += ((idle || touch || calm ? 0 : py) - stage.sway.y) * (1 - Math.exp(-dt / 400));
+    if (state.flash > 0.5 && lastFlash <= 0.5 && state.sky < 0.1) { if (scrollY > boomY) music.boom(); }
+    if (state.flash < 0.05) boomY = scrollY;
+    lastFlash = state.flash;
     const L = stage.render(state, mapState.mix);
     const want = litInk ? L > 0.15 : L > 0.19;
     if (want !== litInk) { litInk = want; root.classList.toggle('lit', want); }
     if (litInk) root.style.setProperty('--ground', stage.ground()); else root.style.removeProperty('--ground');
-    const dark = Math.max(state.gas, state.web, state.fabric, state.solar, state.earth, state.milky, state.gals, state.plasma * (state.expo < 0.5 ? 1 : 0), narrow ? state.bell : 0);
+    const dark = Math.max(state.gas, state.web, state.fabric, state.seeds, state.solar, state.earth, state.milky, state.gals, state.plasma * Math.max(0, Math.min(1, (0.8 - state.expo) / 0.2)), narrow ? state.bell : 0);
     root.style.setProperty('--shade', String(dark * (1 - mapState.mix) * (1 - Math.min(1, state.flash))));
     const sm = $('sunMark'), near = state.milky > 0.9 && !mapOpen && state.bell < 0.05;
     sm.style.opacity = near ? '1' : '0';
@@ -412,6 +481,7 @@ function frame(now: number, dt: number) {
 function setHash() {
   let id = 'start';
   for (const m of marks) if (scrollY + innerHeight * 0.4 >= m.top) id = m.id;
+  section = id; music.follow(id);
   if (id === current) return;
   current = id;
   try { history.replaceState(null, '', id === 'start' ? '#start' : '#' + id); } catch { /* sandboxed */ }
@@ -421,9 +491,12 @@ function loop(now: number) {
   const dt = now - last; last = now;
   engine.update(now);
   if (playing) {
-    playY += (Math.min(dt, 100) / 1000) * innerHeight * 0.24;
+    const step = Math.min(dt, 100) / 1000;
+    playV += (tourSpeed(playY) - playV) * (1 - Math.exp(-step / 0.45));
+    playY += playV * step;
+    runDemos(tourAt, playY); tourAt = playY;
     scrollTo({ top: playY, behavior: 'instant' });
-    if (playY >= story.offsetHeight - innerHeight) setPlaying(false);
+    if (playY >= story.offsetHeight - innerHeight) { setPlaying(false); music.stop(4); }
   }
   frame(now, dt);
   // Lower the resolution if this device cannot keep up.

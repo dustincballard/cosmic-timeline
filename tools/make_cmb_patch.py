@@ -1,7 +1,7 @@
 """Bake a tileable CMB temperature patch from the Planck 2018 power spectrum.
 
 A Gaussian random sky with the real statistics, not a photo of the real sky.
-Output: 8-bit greyscale, mid-grey = mean temperature, full range = +/- 3.2 sigma.
+Output: 8-bit grayscale, mid-gray = mean temperature, full range = +/- 3.2 sigma.
 """
 import camb, numpy as np
 from PIL import Image
